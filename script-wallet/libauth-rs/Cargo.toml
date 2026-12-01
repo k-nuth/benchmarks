@@ -1,0 +1,11 @@
+[package]
+name = "knuth-bench-libauth-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+libauth = { git = "https://github.com/mainnet-pat/libauth-rs", rev = "be3ed16396c9eb9c0e57343474d36079a37c8dae" }
+
+[profile.release]
+opt-level = 3

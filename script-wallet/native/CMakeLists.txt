@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+project(knuth_native_bench CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(kth REQUIRED)
+add_executable(knuth_native_bench main.cpp)
+target_link_libraries(knuth_native_bench PRIVATE kth::kth)
