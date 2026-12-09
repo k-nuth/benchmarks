@@ -1,0 +1,1 @@
+{"interface": "Cap'n Proto", "connections": 1, "transactions": 250000, "bytes": 56373758, "accepted": 250000, "refused": 0, "seconds": 15.545439, "accepted per second": 16081.887, "slowest call, ms": 18.371}

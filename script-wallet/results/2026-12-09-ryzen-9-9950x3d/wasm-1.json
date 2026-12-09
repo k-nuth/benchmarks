@@ -1,0 +1,1628 @@
+{
+  "environment": "node v24.18.1 (linux x64)",
+  "sections": [
+    {
+      "title": "Knuth JS-WASM 4.4.1 against libauth 3.0.0",
+      "settings": {
+        "spends": 512,
+        "wallets": 256,
+        "rounds": 7,
+        "derivationPath": "m/44'/145'/0'/0"
+      },
+      "results": [
+        {
+          "operation": "verify P2PKH spend (ecdsa)",
+          "library": "knuth",
+          "items": 512,
+          "nsMedian": 45644.16406250005,
+          "nsBest": 44603.12109375009,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "verify P2PKH spend (ecdsa)",
+          "library": "libauth",
+          "items": 512,
+          "nsMedian": 95261.96484375004,
+          "nsBest": 94456.29492187501,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "verify P2PKH spend (schnorr)",
+          "library": "knuth",
+          "items": 512,
+          "nsMedian": 45500.13867187497,
+          "nsBest": 44626.36328125003,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "verify P2PKH spend (schnorr)",
+          "library": "libauth",
+          "items": 512,
+          "nsMedian": 75776.87695312462,
+          "nsBest": 75299.5488281254,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "wallet seed to first address",
+          "library": "knuth",
+          "items": 256,
+          "nsMedian": 128161.13671875051,
+          "nsBest": 127159.53124999935,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "wallet seed to first address",
+          "library": "libauth",
+          "items": 256,
+          "nsMedian": 1333811.0195312502,
+          "nsBest": 1327242.7343750016,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Script virtual machine, 2023 rules, against libauth 3.0.0",
+      "settings": {
+        "spends": 48,
+        "rounds": 7,
+        "rules": "2023"
+      },
+      "results": [
+        {
+          "operation": "evaluate: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 13609.250000001795,
+          "nsBest": 13024.04166665383,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 47891.770833340765,
+          "nsBest": 39474.41666665933,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 193,
+          "nsMedian": 321207.0624999986,
+          "nsBest": 313287.6250000057,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 196,
+          "nsMedian": 598216.1458333243,
+          "nsBest": 590932.7500000169,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: SHA-256 chained 198 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 36912.1041666555,
+          "nsBest": 36411.47916666417,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: SHA-256 chained 198 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 134728.3541666684,
+          "nsBest": 128924.37499999687,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: SHA-256 chained 198 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 201,
+          "nsMedian": 349952.6666666763,
+          "nsBest": 347380.97916668194,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: SHA-256 chained 198 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 204,
+          "nsMedian": 762839.0624999875,
+          "nsBest": 756309.645833331,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 97847.5000000003,
+          "nsBest": 96134.97916666347,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 247806.58333332895,
+          "nsBest": 239048.18749999398,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 198,
+          "nsMedian": 406662.3958333366,
+          "nsBest": 396132.7499999925,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 201,
+          "nsMedian": 940902.4791666715,
+          "nsBest": 937680.3749999945,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 11213.625000001077,
+          "nsBest": 10413.39583334396,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 22500.145833343293,
+          "nsBest": 17557.604166654528,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 200,
+          "nsMedian": 323190.8125000018,
+          "nsBest": 314943.8749999831,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 203,
+          "nsMedian": 646257.6874999969,
+          "nsBest": 622713.770833343,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 17471.979166676494,
+          "nsBest": 17008.020833335042,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 87138.87500001267,
+          "nsBest": 79783.20833332949,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "knuth",
+          "items": 48,
+          "steps": 237,
+          "nsMedian": 386116.2083333435,
+          "nsBest": 379248.6666666832,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "libauth",
+          "items": 48,
+          "steps": 240,
+          "nsMedian": 1013151.0416666743,
+          "nsBest": 1005432.8958333372,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 12072.999999986678,
+          "nsBest": 11668.416666661113,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 55241.39583332044,
+          "nsBest": 54761.812499994754,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 225,
+          "nsMedian": 344141.97916665516,
+          "nsBest": 341697.79166666104,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 228,
+          "nsMedian": 869582.2083333269,
+          "nsBest": 860638.8333333257,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: pay to public key (Schnorr)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 44278.00000000085,
+          "nsBest": 43024.645833346156,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: pay to public key (Schnorr)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 70113.97916664918,
+          "nsBest": 69140.85416667604,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: pay to public key (Schnorr)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 3,
+          "nsMedian": 45905.91666665962,
+          "nsBest": 45484.04166666841,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: pay to public key (Schnorr)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 6,
+          "nsMedian": 64751.6666666661,
+          "nsBest": 64532.29166667521,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 110125.70833334698,
+          "nsBest": 109033.39583334552,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 168927.75000000407,
+          "nsBest": 168561.06250001327,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 12,
+          "nsMedian": 127134.14583333815,
+          "nsBest": 125466.22916666669,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 15,
+          "nsMedian": 170258.99999998728,
+          "nsBest": 169409.62499999537,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 115677.00000000514,
+          "nsBest": 114841.7708333227,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 256839.12500001802,
+          "nsBest": 256138.7083333102,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 9,
+          "nsMedian": 127348.93749999779,
+          "nsBest": 126735.18750000313,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 12,
+          "nsMedian": 259959.16666666593,
+          "nsBest": 259397.70833334327,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "libauth",
+          "skipped": "does not accept the spend"
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "knuth",
+          "skipped": "not timed without the other library"
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "libauth",
+          "skipped": "does not accept the spend"
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "knuth",
+          "skipped": "not timed without the other library"
+        }
+      ]
+    },
+    {
+      "title": "Script virtual machine, 2026 rules, against libauth 3.1.0-next.8",
+      "settings": {
+        "spends": 48,
+        "rounds": 7,
+        "rules": "2026"
+      },
+      "results": [
+        {
+          "operation": "evaluate: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 13685.916666645426,
+          "nsBest": 12758.416666656558,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 71001.47916666325,
+          "nsBest": 63114.14583331043,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 193,
+          "nsMedian": 309471.56249999354,
+          "nsBest": 305784.6458333415,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: arithmetic: 38 x (dup, 2 mul, swap, sub)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 196,
+          "nsMedian": 694291.0833333068,
+          "nsBest": 689994.3958333476,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: SHA-256 chained 198 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 36808.166666636076,
+          "nsBest": 36116.06249997597,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: SHA-256 chained 198 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 132094.39583332973,
+          "nsBest": 131073.33333334737,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: SHA-256 chained 198 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 201,
+          "nsMedian": 348385.9791666646,
+          "nsBest": 347129.083333319,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: SHA-256 chained 198 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 204,
+          "nsMedian": 770948.020833354,
+          "nsBest": 766913.812499979,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 96993.31249998977,
+          "nsBest": 95818.31250000051,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 240271.72916669314,
+          "nsBest": 238980.6875000128,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 198,
+          "nsMedian": 399752.7291666453,
+          "nsBest": 394660.4166666626,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: hashing: HASH256 of a 520-byte item, 65 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 201,
+          "nsMedian": 915592.2499999936,
+          "nsBest": 912385.7916666794,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 11066.104166654137,
+          "nsBest": 10318.18750000942,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 28728.312499993084,
+          "nsBest": 24545.58333333049,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 200,
+          "nsMedian": 320379.5416666632,
+          "nsBest": 316175.7499999946,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: stack: 49 x (rot, toalt, fromalt, swap)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 203,
+          "nsMedian": 652491.2291666472,
+          "nsBest": 648518.4791666446,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 17829.083333329738,
+          "nsBest": 17096.145833306764,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 98416.87499999808,
+          "nsBest": 81725.520833326,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "knuth",
+          "items": 48,
+          "steps": 237,
+          "nsMedian": 377650.10416668095,
+          "nsBest": 373642.5625000189,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes",
+          "library": "libauth",
+          "items": 48,
+          "steps": 240,
+          "nsMedian": 892202.9166666713,
+          "nsBest": 890181.4791666614,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 12278.625000021748,
+          "nsBest": 11416.312500008038,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 56444.10416668203,
+          "nsBest": 55233.47916668324,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 225,
+          "nsMedian": 343643.62500002695,
+          "nsBest": 337962.7499999742,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: introspection: 28 x (utxo value, output bytecode, version)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 228,
+          "nsMedian": 752558.5000000015,
+          "nsBest": 750460.1666666986,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: pay to public key (Schnorr)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 43791.520833337934,
+          "nsBest": 42883.812499970496,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: pay to public key (Schnorr)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 80130.2916666676,
+          "nsBest": 78720.29166670321,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: pay to public key (Schnorr)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 3,
+          "nsMedian": 45620.08333334688,
+          "nsBest": 45175.270833321214,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: pay to public key (Schnorr)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 6,
+          "nsMedian": 76063.60416665817,
+          "nsBest": 75553.81250002333,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 109540.8958333337,
+          "nsBest": 108691.10416664777,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 175091.52083334813,
+          "nsBest": 174653.39583331268,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 12,
+          "nsMedian": 125844.77083332028,
+          "nsBest": 125369.5416666763,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: CHECKDATASIG (Schnorr), 3 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 15,
+          "nsMedian": 200862.72916663953,
+          "nsBest": 200500.41666665187,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 115505.91666665848,
+          "nsBest": 114699.0624999944,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 265835.43749999686,
+          "nsBest": 264251.24999999144,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 9,
+          "nsMedian": 126634.74999999379,
+          "nsBest": 126037.25000000547,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (ECDSA)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 12,
+          "nsMedian": 282889.0625000137,
+          "nsBest": 281515.93749998935,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 80856.1458333088,
+          "nsBest": 80009.4791666576,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 142807.5624999868,
+          "nsBest": 142207.14583332968,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "knuth",
+          "items": 48,
+          "steps": 9,
+          "nsMedian": 92105.37499999798,
+          "nsBest": 91537.87500000968,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: signatures: 2-of-3 multisig (Schnorr)",
+          "library": "libauth",
+          "items": 48,
+          "steps": 12,
+          "nsMedian": 158324.33333332575,
+          "nsBest": 157902.0416666784,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: big numbers: 256-byte x 256-byte multiply, 60 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 299833.3333333297,
+          "nsBest": 297587.91666665726,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: big numbers: 256-byte x 256-byte multiply, 60 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 1430402.9791666532,
+          "nsBest": 1428809.4166666574,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: big numbers: 256-byte x 256-byte multiply, 60 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 186,
+          "nsMedian": 637473.1666666473,
+          "nsBest": 629992.7083333235,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: big numbers: 256-byte x 256-byte multiply, 60 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 189,
+          "nsMedian": 2064209.854166658,
+          "nsBest": 2051321.6458333165,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: big numbers: 512-byte / 256-byte divide and modulo, 20 times",
+          "library": "knuth",
+          "items": 48,
+          "nsMedian": 211430.916666662,
+          "nsBest": 209328.39583334347,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "evaluate: big numbers: 512-byte / 256-byte divide and modulo, 20 times",
+          "library": "libauth",
+          "items": 48,
+          "nsMedian": 603847.1250000157,
+          "nsBest": 601231.6874999896,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: big numbers: 512-byte / 256-byte divide and modulo, 20 times",
+          "library": "knuth",
+          "items": 48,
+          "steps": 126,
+          "nsMedian": 448853.85416667606,
+          "nsBest": 440848.16666664515,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        },
+        {
+          "operation": "debug: big numbers: 512-byte / 256-byte divide and modulo, 20 times",
+          "library": "libauth",
+          "items": 48,
+          "steps": 129,
+          "nsMedian": 1004928.1875000134,
+          "nsBest": 997107.7083333359,
+          "rounds": 7,
+          "firstInRound": [
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth",
+            "libauth",
+            "knuth"
+          ]
+        }
+      ]
+    }
+  ]
+}

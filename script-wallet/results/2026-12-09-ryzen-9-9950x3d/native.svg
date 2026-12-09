@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="740" viewBox="0 0 920 740" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Native: Knuth against libauth-rs">
+<rect width="920" height="740" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Native: Knuth against libauth-rs</text>
+<text x="16" y="42" font-size="12" fill="#666666">Time of libauth-rs divided by time of Knuth, same inputs. The line at 1× is equal speed. Debugging is in the tables.</text>
+<line x1="470.0" y1="52" x2="470.0" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="470.0" y="720" font-size="11" text-anchor="middle" fill="#666666">0×</text>
+<line x1="546.0" y1="52" x2="546.0" y2="704" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="546.0" y="720" font-size="11" text-anchor="middle" fill="#666666">1×</text>
+<line x1="622.0" y1="52" x2="622.0" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="622.0" y="720" font-size="11" text-anchor="middle" fill="#666666">2×</text>
+<line x1="698.0" y1="52" x2="698.0" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="698.0" y="720" font-size="11" text-anchor="middle" fill="#666666">3×</text>
+<line x1="774.0" y1="52" x2="774.0" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="774.0" y="720" font-size="11" text-anchor="middle" fill="#666666">4×</text>
+<line x1="850.0" y1="52" x2="850.0" y2="704" stroke="#e4e4e4" stroke-width="1"/>
+<text x="850.0" y="720" font-size="11" text-anchor="middle" fill="#666666">5×</text>
+<text x="462" y="72.0" font-size="12" text-anchor="end" fill="#191919">wallet seed to first address</text>
+<path d="M470,61.0 h342.2 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-342.2 z" fill="#257de0"><title>wallet seed to first address: 4.55×</title></path>
+<text x="822.2" y="72.0" font-size="12" fill="#191919">4.6×</text>
+<text x="462" y="96.0" font-size="12" text-anchor="end" fill="#191919">verify P2PKH spend (ecdsa) (2023)</text>
+<path d="M470,85.0 h213.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-213.5 z" fill="#257de0"><title>verify P2PKH spend (ecdsa) (2023): 2.86×</title></path>
+<text x="693.5" y="96.0" font-size="12" fill="#191919">2.9×</text>
+<text x="462" y="120.0" font-size="12" text-anchor="end" fill="#191919">verify P2PKH spend (ecdsa) (2026)</text>
+<path d="M470,109.0 h213.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-213.3 z" fill="#257de0"><title>verify P2PKH spend (ecdsa) (2026): 2.86×</title></path>
+<text x="693.3" y="120.0" font-size="12" fill="#191919">2.9×</text>
+<text x="462" y="144.0" font-size="12" text-anchor="end" fill="#191919">verify P2PKH spend (schnorr) (2023)</text>
+<path d="M470,133.0 h196.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-196.4 z" fill="#257de0"><title>verify P2PKH spend (schnorr) (2023): 2.64×</title></path>
+<text x="676.4" y="144.0" font-size="12" fill="#191919">2.6×</text>
+<text x="462" y="168.0" font-size="12" text-anchor="end" fill="#191919">verify P2PKH spend (schnorr) (2026)</text>
+<path d="M470,157.0 h196.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-196.4 z" fill="#257de0"><title>verify P2PKH spend (schnorr) (2026): 2.64×</title></path>
+<text x="676.4" y="168.0" font-size="12" fill="#191919">2.6×</text>
+<text x="462" y="192.0" font-size="12" text-anchor="end" fill="#191919">arithmetic: 38 x (dup, 2 mul, swap, sub) (2023)</text>
+<path d="M470,181.0 h255.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-255.4 z" fill="#257de0"><title>arithmetic: 38 x (dup, 2 mul, swap, sub) (2023): 3.41×</title></path>
+<text x="735.4" y="192.0" font-size="12" fill="#191919">3.4×</text>
+<text x="462" y="216.0" font-size="12" text-anchor="end" fill="#191919">arithmetic: 38 x (dup, 2 mul, swap, sub) (2026)</text>
+<path d="M470,205.0 h196.7 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-196.7 z" fill="#257de0"><title>arithmetic: 38 x (dup, 2 mul, swap, sub) (2026): 2.64×</title></path>
+<text x="676.7" y="216.0" font-size="12" fill="#191919">2.6×</text>
+<text x="462" y="240.0" font-size="12" text-anchor="end" fill="#191919">hashing: SHA-256 chained 198 times (2023)</text>
+<path d="M470,229.0 h135.9 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-135.9 z" fill="#257de0"><title>hashing: SHA-256 chained 198 times (2023): 1.84×</title></path>
+<text x="615.9" y="240.0" font-size="12" fill="#191919">1.8×</text>
+<text x="462" y="264.0" font-size="12" text-anchor="end" fill="#191919">hashing: SHA-256 chained 198 times (2026)</text>
+<path d="M470,253.0 h136.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-136.3 z" fill="#257de0"><title>hashing: SHA-256 chained 198 times (2026): 1.85×</title></path>
+<text x="616.3" y="264.0" font-size="12" fill="#191919">1.8×</text>
+<text x="462" y="288.0" font-size="12" text-anchor="end" fill="#191919">hashing: HASH256 of a 520-byte item, 65 times (2023)</text>
+<path d="M470,277.0 h100.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-100.5 z" fill="#257de0"><title>hashing: HASH256 of a 520-byte item, 65 times (2023): 1.37×</title></path>
+<text x="580.5" y="288.0" font-size="12" fill="#191919">1.4×</text>
+<text x="462" y="312.0" font-size="12" text-anchor="end" fill="#191919">hashing: HASH256 of a 520-byte item, 65 times (2026)</text>
+<path d="M470,301.0 h100.2 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-100.2 z" fill="#257de0"><title>hashing: HASH256 of a 520-byte item, 65 times (2026): 1.37×</title></path>
+<text x="580.2" y="312.0" font-size="12" fill="#191919">1.4×</text>
+<text x="462" y="336.0" font-size="12" text-anchor="end" fill="#191919">stack: 49 x (rot, toalt, fromalt, swap) (2023)</text>
+<path d="M470,325.0 h247.0 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-247.0 z" fill="#257de0"><title>stack: 49 x (rot, toalt, fromalt, swap) (2023): 3.30×</title></path>
+<text x="727.0" y="336.0" font-size="12" fill="#191919">3.3×</text>
+<text x="462" y="360.0" font-size="12" text-anchor="end" fill="#191919">stack: 49 x (rot, toalt, fromalt, swap) (2026)</text>
+<path d="M470,349.0 h230.9 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-230.9 z" fill="#257de0"><title>stack: 49 x (rot, toalt, fromalt, swap) (2026): 3.09×</title></path>
+<text x="710.9" y="360.0" font-size="12" fill="#191919">3.1×</text>
+<text x="462" y="384.0" font-size="12" text-anchor="end" fill="#191919">bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes (2023)</text>
+<path d="M470,373.0 h112.2 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-112.2 z" fill="#257de0"><title>bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes (2023): 1.53×</title></path>
+<text x="592.2" y="384.0" font-size="12" fill="#191919">1.5×</text>
+<text x="462" y="408.0" font-size="12" text-anchor="end" fill="#191919">bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes (2026)</text>
+<path d="M470,397.0 h112.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-112.4 z" fill="#257de0"><title>bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes (2026): 1.53×</title></path>
+<text x="592.4" y="408.0" font-size="12" fill="#191919">1.5×</text>
+<text x="462" y="432.0" font-size="12" text-anchor="end" fill="#191919">introspection: 28 x (utxo value, output bytecode, version) (2023)</text>
+<path d="M470,421.0 h196.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-196.3 z" fill="#257de0"><title>introspection: 28 x (utxo value, output bytecode, version) (2023): 2.64×</title></path>
+<text x="676.3" y="432.0" font-size="12" fill="#191919">2.6×</text>
+<text x="462" y="456.0" font-size="12" text-anchor="end" fill="#191919">introspection: 28 x (utxo value, output bytecode, version) (2026)</text>
+<path d="M470,445.0 h196.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-196.1 z" fill="#257de0"><title>introspection: 28 x (utxo value, output bytecode, version) (2026): 2.63×</title></path>
+<text x="676.1" y="456.0" font-size="12" fill="#191919">2.6×</text>
+<text x="462" y="480.0" font-size="12" text-anchor="end" fill="#191919">signatures: pay to public key (Schnorr) (2023)</text>
+<path d="M470,469.0 h207.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-207.1 z" fill="#257de0"><title>signatures: pay to public key (Schnorr) (2023): 2.78×</title></path>
+<text x="687.1" y="480.0" font-size="12" fill="#191919">2.8×</text>
+<text x="462" y="504.0" font-size="12" text-anchor="end" fill="#191919">signatures: pay to public key (Schnorr) (2026)</text>
+<path d="M470,493.0 h207.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-207.3 z" fill="#257de0"><title>signatures: pay to public key (Schnorr) (2026): 2.78×</title></path>
+<text x="687.3" y="504.0" font-size="12" fill="#191919">2.8×</text>
+<text x="462" y="528.0" font-size="12" text-anchor="end" fill="#191919">signatures: CHECKDATASIG (Schnorr), 3 times (2023)</text>
+<path d="M470,517.0 h211.0 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-211.0 z" fill="#257de0"><title>signatures: CHECKDATASIG (Schnorr), 3 times (2023): 2.83×</title></path>
+<text x="691.0" y="528.0" font-size="12" fill="#191919">2.8×</text>
+<text x="462" y="552.0" font-size="12" text-anchor="end" fill="#191919">signatures: CHECKDATASIG (Schnorr), 3 times (2026)</text>
+<path d="M470,541.0 h211.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-211.3 z" fill="#257de0"><title>signatures: CHECKDATASIG (Schnorr), 3 times (2026): 2.83×</title></path>
+<text x="691.3" y="552.0" font-size="12" fill="#191919">2.8×</text>
+<text x="462" y="576.0" font-size="12" text-anchor="end" fill="#191919">signatures: 2-of-3 multisig (ECDSA) (2023)</text>
+<path d="M470,565.0 h221.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-221.5 z" fill="#257de0"><title>signatures: 2-of-3 multisig (ECDSA) (2023): 2.97×</title></path>
+<text x="701.5" y="576.0" font-size="12" fill="#191919">3.0×</text>
+<text x="462" y="600.0" font-size="12" text-anchor="end" fill="#191919">signatures: 2-of-3 multisig (ECDSA) (2026)</text>
+<path d="M470,589.0 h223.2 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-223.2 z" fill="#257de0"><title>signatures: 2-of-3 multisig (ECDSA) (2026): 2.99×</title></path>
+<text x="703.2" y="600.0" font-size="12" fill="#191919">3.0×</text>
+<text x="462" y="624.0" font-size="12" text-anchor="end" fill="#191919">signatures: 2-of-3 multisig (Schnorr) (2023)</text>
+<path d="M470,613.0 h200.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-200.3 z" fill="#257de0"><title>signatures: 2-of-3 multisig (Schnorr) (2023): 2.69×</title></path>
+<text x="680.3" y="624.0" font-size="12" fill="#191919">2.7×</text>
+<text x="462" y="648.0" font-size="12" text-anchor="end" fill="#191919">signatures: 2-of-3 multisig (Schnorr) (2026)</text>
+<path d="M470,637.0 h203.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-203.4 z" fill="#257de0"><title>signatures: 2-of-3 multisig (Schnorr) (2026): 2.73×</title></path>
+<text x="683.4" y="648.0" font-size="12" fill="#191919">2.7×</text>
+<text x="462" y="672.0" font-size="12" text-anchor="end" fill="#191919">big numbers: 256-byte x 256-byte multiply, 60 times (2026)</text>
+<path d="M470,661.0 h88.7 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-88.7 z" fill="#257de0"><title>big numbers: 256-byte x 256-byte multiply, 60 times (2026): 1.22×</title></path>
+<text x="568.7" y="672.0" font-size="12" fill="#191919">1.2×</text>
+<text x="462" y="696.0" font-size="12" text-anchor="end" fill="#191919">big numbers: 512-byte / 256-byte divide and modulo, 20 ti… (2026)</text>
+<path d="M470,685.0 h117.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-117.1 z" fill="#257de0"><title>big numbers: 512-byte / 256-byte divide and modulo, 20 ti… (2026): 1.59×</title></path>
+<text x="597.1" y="696.0" font-size="12" fill="#191919">1.6×</text>
+</svg>

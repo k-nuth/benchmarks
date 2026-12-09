@@ -1,0 +1,31 @@
+verifier	scheme	batch	ns per signature	signatures per second
+Knuth, secp256k1 (scalar, per signature)	ECDSA	8	19818.2	50459
+Knuth, secp256k1 (scalar, per signature)	ECDSA	64	19709.9	50736
+Knuth, secp256k1 (scalar, per signature)	ECDSA	256	19682.7	50806
+Knuth, secp256k1 (scalar, per signature)	ECDSA	2048	19751.8	50628
+Knuth, secp256k1 (scalar, per signature)	ECDSA	16384	19750.0	50633
+Knuth, secp256k1 (scalar, per signature)	Schnorr	8	20158.6	49607
+Knuth, secp256k1 (scalar, per signature)	Schnorr	64	20129.3	49679
+Knuth, secp256k1 (scalar, per signature)	Schnorr	256	20188.4	49533
+Knuth, secp256k1 (scalar, per signature)	Schnorr	2048	20146.4	49637
+Knuth, secp256k1 (scalar, per signature)	Schnorr	16384	20269.0	49336
+Knuth, avx512-ifma 8-lane	ECDSA	8	6179.9	161815
+Knuth, avx512-ifma 8-lane	ECDSA	64	5409.6	184856
+Knuth, avx512-ifma 8-lane	ECDSA	256	5339.1	187297
+Knuth, avx512-ifma 8-lane	ECDSA	2048	5309.7	188333
+Knuth, avx512-ifma 8-lane	ECDSA	16384	5310.6	188303
+Knuth, avx512-ifma 8-lane	Schnorr	8	6046.5	165384
+Knuth, avx512-ifma 8-lane	Schnorr	64	6028.2	165888
+Knuth, avx512-ifma 8-lane	Schnorr	256	6034.7	165708
+Knuth, avx512-ifma 8-lane	Schnorr	2048	6037.9	165620
+Knuth, avx512-ifma 8-lane	Schnorr	16384	6040.9	165538
+Knuth, cuda (one thread per signature)	ECDSA	8	87645.8	11410
+Knuth, cuda (one thread per signature)	ECDSA	64	11157.2	89628
+Knuth, cuda (one thread per signature)	ECDSA	256	2816.1	355101
+Knuth, cuda (one thread per signature)	ECDSA	2048	367.1	2723862
+Knuth, cuda (one thread per signature)	ECDSA	16384	72.5	13795682
+Knuth, cuda (one thread per signature)	Schnorr	8	91562.2	10922
+Knuth, cuda (one thread per signature)	Schnorr	64	11638.5	85922
+Knuth, cuda (one thread per signature)	Schnorr	256	2913.4	343243
+Knuth, cuda (one thread per signature)	Schnorr	2048	382.9	2611417
+Knuth, cuda (one thread per signature)	Schnorr	16384	74.5	13418641

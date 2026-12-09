@@ -11,29 +11,13 @@
 //
 // Both run consensus rules without standardness policy: the scripts under test
 // are bare locking scripts, which no policy relays. Each workload runs under
-// the rule set asked for, when both libraries have it; a library that refuses
-// a valid spend, or lacks the rule set, is reported and not timed.
+// the rule set asked for, when both libraries have it; a library that does not accept
+// a spend, or lacks the rule set, is reported and not timed.
 
+import { timeAlternated } from './bench.mjs';
 import { createVmWorkloads } from './vm-fixtures.mjs';
 
 export const vmDefaults = { spends: 48, rounds: 7 };
-
-const median = (values) => {
-    const sorted = [...values].sort((a, b) => a - b);
-    const middle = sorted.length >> 1;
-    return sorted.length % 2 === 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-};
-
-const time = (run, items, rounds, now) => {
-    run();
-    const perItem = [];
-    for (let round = 0; round < rounds; ++round) {
-        const start = now();
-        run();
-        perItem.push(((now() - start) * 1e6) / items);
-    }
-    return { nsMedian: median(perItem), nsBest: Math.min(...perItem), rounds };
-};
 
 // A workload written for the 2023 limits also runs under later rules.
 const runsUnder = (workload, rules) => Number(workload.rules) <= Number(rules);
@@ -149,10 +133,10 @@ export const runVmBenchmarks = ({ kth, libauth, rules, now, options = {} }) => {
                 try {
                     for (const input of inputs) {
                         if (mode === 'evaluate') {
-                            if ( ! machine.evaluate(input)) { refusal = 'refuses a valid spend'; break; }
+                            if ( ! machine.evaluate(input)) { refusal = 'does not accept the spend'; break; }
                         } else {
                             const outcome = machine.debug(input);
-                            if ( ! outcome.valid) { refusal = 'refuses a valid spend'; break; }
+                            if ( ! outcome.valid) { refusal = 'does not accept the spend'; break; }
                             steps = outcome.steps;
                         }
                     }
@@ -165,11 +149,17 @@ export const runVmBenchmarks = ({ kth, libauth, rules, now, options = {} }) => {
                 }
                 runnable[library] = { machine, inputs, steps };
             }
-            for (const [library, { machine, inputs, steps }] of Object.entries(runnable)) {
-                const timing = time(() => {
-                    for (const input of inputs) machine[mode](input);
-                }, inputs.length, settings.rounds, now);
-                results.push({ operation, library, items: inputs.length, ...(mode === 'debug' ? { steps } : {}), ...timing });
+            // Timed only when both can run it: a figure with nothing beside it compares nothing.
+            if (Object.keys(runnable).length !== Object.keys(machines).length) {
+                for (const library of Object.keys(runnable)) skip(operation, library, 'not timed without the other library');
+                continue;
+            }
+            const runs = Object.fromEntries(Object.entries(runnable).map(([library, { machine, inputs }]) => [library, () => {
+                for (const input of inputs) machine[mode](input);
+            }]));
+            for (const [library, timing] of Object.entries(timeAlternated(runs, settings.spends, settings.rounds, now))) {
+                const { steps } = runnable[library];
+                results.push({ operation, library, items: settings.spends, ...(mode === 'debug' ? { steps } : {}), ...timing });
             }
         }
     }

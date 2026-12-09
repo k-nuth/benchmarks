@@ -1,0 +1,1 @@
+{"interface": "gRPC", "connections": 1, "transactions": 250000, "bytes": 56373758, "accepted": 250000, "refused": 0, "seconds": 29.129393, "accepted per second": 8582.397, "slowest call, ms": 20.847}

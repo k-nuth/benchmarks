@@ -30,17 +30,28 @@ const median = (values) => {
     return sorted.length % 2 === 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
 
-// `run` does the whole batch once. One untimed round first, so neither side is
-// charged for its first call; then `rounds` timed ones.
-const time = (run, items, rounds, now) => {
-    run();
-    const perItem = [];
+// Each entry of `runs` does the whole batch once with one library. One untimed
+// round of each first, so neither side is charged for its first call; then
+// `rounds` timed ones. In every round both libraries run, one after the other,
+// and the one that goes first changes from round to round, so that neither is
+// always measured on the state the other left.
+export const timeAlternated = (runs, items, rounds, now) => {
+    const libraries = Object.keys(runs);
+    for (const library of libraries) runs[library]();
+    const perItem = Object.fromEntries(libraries.map((library) => [library, []]));
+    const order = [];
     for (let round = 0; round < rounds; ++round) {
-        const start = now();
-        run();
-        perItem.push(((now() - start) * 1e6) / items);
+        const sequence = round % 2 === 0 ? libraries : [...libraries].reverse();
+        order.push(sequence[0]);
+        for (const library of sequence) {
+            const start = now();
+            runs[library]();
+            perItem[library].push(((now() - start) * 1e6) / items);
+        }
     }
-    return { nsMedian: median(perItem), nsBest: Math.min(...perItem), rounds };
+    return Object.fromEntries(libraries.map((library) => [library, {
+        nsMedian: median(perItem[library]), nsBest: Math.min(...perItem[library]), rounds, firstInRound: order,
+    }]));
 };
 
 const damaged = (spend) => {
@@ -125,12 +136,12 @@ export const runBenchmarks = ({ kth, libauth, now, options = {} }) => {
     for (const scheme of ['ecdsa', 'schnorr']) {
         const spends = createSpends(settings.spends, scheme, scheme === 'ecdsa' ? 101 : 202);
         requireAgreement(scheme, spends, verifiers.knuth, verifiers.libauth);
-        for (const [library, verify] of Object.entries(verifiers)) {
-            const timing = time(() => {
-                for (const spend of spends) {
-                    if ( ! verify(spend)) throw new Error(`${library} refused a valid ${scheme} spend while timed`);
-                }
-            }, spends.length, settings.rounds, now);
+        const runs = Object.fromEntries(Object.entries(verifiers).map(([library, verify]) => [library, () => {
+            for (const spend of spends) {
+                if ( ! verify(spend)) throw new Error(`${library} refused a valid ${scheme} spend while timed`);
+            }
+        }]));
+        for (const [library, timing] of Object.entries(timeAlternated(runs, spends.length, settings.rounds, now))) {
             results.push({ operation: `verify P2PKH spend (${scheme})`, library, items: spends.length, ...timing });
         }
     }
@@ -147,12 +158,12 @@ export const runBenchmarks = ({ kth, libauth, now, options = {} }) => {
             throw new Error(`wallet ${index}: Knuth derived ${ours}, libauth ${theirs}`);
         }
     }
-    for (const [library, address] of Object.entries(derive)) {
-        const timing = time(() => {
-            for (const seed of seeds) {
-                address(seed);
-            }
-        }, seeds.length, settings.rounds, now);
+    const runs = Object.fromEntries(Object.entries(derive).map(([library, address]) => [library, () => {
+        for (const seed of seeds) {
+            address(seed);
+        }
+    }]));
+    for (const [library, timing] of Object.entries(timeAlternated(runs, seeds.length, settings.rounds, now))) {
         results.push({ operation: 'wallet seed to first address', library, items: seeds.length, ...timing });
     }
 

@@ -8,7 +8,7 @@
     },
     "dependencies": {
         "@bitauth/libauth": "3.0.0",
-        "@knuth/js-wasm": "4.2.0",
+        "@knuth/js-wasm": "4.4.1",
         "libauth-next": "npm:@bitauth/libauth@3.1.0-next.8"
     }
 }
