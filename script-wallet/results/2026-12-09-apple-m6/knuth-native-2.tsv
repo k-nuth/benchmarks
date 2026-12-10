@@ -1,0 +1,54 @@
+operation	rules	Knuth native ns/op
+wallet seed to first address	-	49438
+evaluate: verify P2PKH spend (ecdsa)	2023	14511
+debug: verify P2PKH spend (ecdsa)	2023	14478
+evaluate: verify P2PKH spend (ecdsa)	2026	14208
+debug: verify P2PKH spend (ecdsa)	2026	14266
+evaluate: verify P2PKH spend (schnorr)	2023	14822
+debug: verify P2PKH spend (schnorr)	2023	14847
+evaluate: verify P2PKH spend (schnorr)	2026	14533
+debug: verify P2PKH spend (schnorr)	2026	14701
+evaluate: arithmetic: 38 x (dup, 2 mul, swap, sub)	2023	5941
+debug: arithmetic: 38 x (dup, 2 mul, swap, sub)	2023	12834
+evaluate: arithmetic: 38 x (dup, 2 mul, swap, sub)	2026	4758
+debug: arithmetic: 38 x (dup, 2 mul, swap, sub)	2026	12263
+evaluate: hashing: SHA-256 chained 198 times	2023	7205
+debug: hashing: SHA-256 chained 198 times	2023	13014
+evaluate: hashing: SHA-256 chained 198 times	2026	7192
+debug: hashing: SHA-256 chained 198 times	2026	12957
+evaluate: hashing: HASH256 of a 520-byte item, 65 times	2023	15639
+debug: hashing: HASH256 of a 520-byte item, 65 times	2023	26964
+evaluate: hashing: HASH256 of a 520-byte item, 65 times	2026	15770
+debug: hashing: HASH256 of a 520-byte item, 65 times	2026	26883
+evaluate: stack: 49 x (rot, toalt, fromalt, swap)	2023	3194
+debug: stack: 49 x (rot, toalt, fromalt, swap)	2023	14444
+evaluate: stack: 49 x (rot, toalt, fromalt, swap)	2026	3295
+debug: stack: 49 x (rot, toalt, fromalt, swap)	2026	14395
+evaluate: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes	2023	7981
+debug: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes	2023	18397
+evaluate: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes	2026	8078
+debug: bytes: 39 x (dup cat, split, drop, reverse) on 200 bytes	2026	17820
+evaluate: introspection: 28 x (utxo value, output bytecode, version)	2023	4457
+debug: introspection: 28 x (utxo value, output bytecode, version)	2023	10032
+evaluate: introspection: 28 x (utxo value, output bytecode, version)	2026	4392
+debug: introspection: 28 x (utxo value, output bytecode, version)	2026	9866
+evaluate: signatures: pay to public key (Schnorr)	2023	13740
+debug: signatures: pay to public key (Schnorr)	2023	13674
+evaluate: signatures: pay to public key (Schnorr)	2026	13802
+debug: signatures: pay to public key (Schnorr)	2026	13734
+evaluate: signatures: CHECKDATASIG (Schnorr), 3 times	2023	39481
+debug: signatures: CHECKDATASIG (Schnorr), 3 times	2023	39746
+evaluate: signatures: CHECKDATASIG (Schnorr), 3 times	2026	39216
+debug: signatures: CHECKDATASIG (Schnorr), 3 times	2026	39743
+evaluate: signatures: 2-of-3 multisig (ECDSA)	2023	39823
+debug: signatures: 2-of-3 multisig (ECDSA)	2023	39687
+evaluate: signatures: 2-of-3 multisig (ECDSA)	2026	39312
+debug: signatures: 2-of-3 multisig (ECDSA)	2026	39579
+evaluate: signatures: 2-of-3 multisig (Schnorr)	2023	28008
+debug: signatures: 2-of-3 multisig (Schnorr)	2023	27992
+evaluate: signatures: 2-of-3 multisig (Schnorr)	2026	27761
+debug: signatures: 2-of-3 multisig (Schnorr)	2026	27890
+evaluate: big numbers: 256-byte x 256-byte multiply, 60 times	2026	96672
+debug: big numbers: 256-byte x 256-byte multiply, 60 times	2026	131189
+evaluate: big numbers: 512-byte / 256-byte divide and modulo, 20 times	2026	70333
+debug: big numbers: 512-byte / 256-byte divide and modulo, 20 times	2026	94877

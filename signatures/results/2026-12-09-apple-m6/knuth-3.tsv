@@ -1,0 +1,21 @@
+verifier	scheme	batch	ns per signature	signatures per second
+Knuth, secp256k1 (scalar, per signature)	ECDSA	8	13043.0	76670
+Knuth, secp256k1 (scalar, per signature)	ECDSA	64	13040.3	76685
+Knuth, secp256k1 (scalar, per signature)	ECDSA	256	13041.6	76678
+Knuth, secp256k1 (scalar, per signature)	ECDSA	2048	13041.7	76677
+Knuth, secp256k1 (scalar, per signature)	ECDSA	16384	13049.2	76633
+Knuth, secp256k1 (scalar, per signature)	Schnorr	8	13527.1	73926
+Knuth, secp256k1 (scalar, per signature)	Schnorr	64	13530.1	73909
+Knuth, secp256k1 (scalar, per signature)	Schnorr	256	13526.7	73928
+Knuth, secp256k1 (scalar, per signature)	Schnorr	2048	13533.1	73893
+Knuth, secp256k1 (scalar, per signature)	Schnorr	16384	13535.4	73880
+Knuth, metal (one thread per signature)	ECDSA	8	577023.9	1733
+Knuth, metal (one thread per signature)	ECDSA	64	74011.6	13511
+Knuth, metal (one thread per signature)	ECDSA	256	18696.0	53487
+Knuth, metal (one thread per signature)	ECDSA	2048	2448.7	408385
+Knuth, metal (one thread per signature)	ECDSA	16384	1093.5	914520
+Knuth, metal (one thread per signature)	Schnorr	8	635565.3	1573
+Knuth, metal (one thread per signature)	Schnorr	64	81238.0	12310
+Knuth, metal (one thread per signature)	Schnorr	256	20228.5	49435
+Knuth, metal (one thread per signature)	Schnorr	2048	2670.6	374449
+Knuth, metal (one thread per signature)	Schnorr	16384	1189.0	841053

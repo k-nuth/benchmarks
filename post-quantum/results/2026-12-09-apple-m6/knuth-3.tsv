@@ -1,0 +1,6 @@
+operation	where	batch	microseconds each	per second
+make a key pair	processor, one core	1	7895.333	126.657
+sign	processor, one core	1	60452.834	16.542
+make a key pair and sign	processor, every core	1	7986.837	125.206
+verify	processor, one core	1	56.736	17625.467
+verify	processor, every core	1	7.397	135193.057

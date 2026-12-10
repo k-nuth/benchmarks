@@ -58,17 +58,41 @@ npm run bench            # table
 node run-node.mjs --json # everything measured
 ```
 
+Both libraries run in one process. Every round times both, and the one that goes first changes from round to round; the raw output records which, as `firstInRound`.
+
 It uses the published `@knuth/js-wasm` package and `@bitauth/libauth`: the stable release for the 2023 rules, and the prerelease line, the only one with the 2026 rules, for those. Debugging is measured through `Debugger.stepForward` in Knuth and `vm.debug` in Libauth.
+
+### In a browser
+
+```sh
+cd wasm
+node serve.mjs <output directory>   # prints the address to open
+```
+
+Opening `http://localhost:8377/browser.html?label=<browser name>` in a browser on the same machine runs the same benchmark in a page: the Knuth bundle loaded with a script element, Libauth as modules. The page shows the tables and posts its report, which the server writes as `browser-<browser name>-N.json`. The server sends the headers that make the page cross-origin isolated, so that the page gets the finest clock the browser has; the report records the step of that clock.
+
+The published runs used Chrome without a window (`--headless=new`, a new profile, no extensions).
+
+## A whole run
+
+With everything built, `./run.sh <output directory>` runs each harness three times, the two native programs taking turns to go first, and writes the raw files that `results/summarize.py` reads. The browser runs are started by hand, as above, into the same directory.
 
 ## Versions
 
 | | Version |
 |---|---|
-| Knuth | 1.9.0 (`native/conanfile.txt`) |
-| Knuth JS-WASM | the release built on Knuth 1.9.0 (`wasm/package.json`) |
+| Knuth | 1.10.0 (`native/conanfile.txt`) |
+| Knuth JS-WASM | 4.4.1, built on Knuth 1.10.0 (`wasm/package.json`) |
 | Libauth | 3.0.0, and 3.1.0-next.8 for the 2026 rules |
 | libauth-rs | commit `be3ed16` |
 
 ## Results
 
-Added to [`results`](results) with the release of Knuth 1.9.0, one file per run with the machine it was taken on.
+In [`results`](results), one directory per run with the machine it was taken on, the raw output of every harness, and the tables and charts made from it.
+
+Latest, 2026-12-09, Knuth the faster side in every operation:
+
+| Machine | Native, 53 operations | WebAssembly, 45 operations |
+|---|---|---|
+| [AMD Ryzen 9 9950X3D](results/2026-12-09-ryzen-9-9950x3d) | 1.2× to 4.6×, median 2.6× | 1.3× to 10.3×, median 2.3× |
+| [Apple M6](results/2026-12-09-apple-m6) | 1.2× to 4.5×, median 2.6× | 1.3× to 7.9×, median 2.2× |

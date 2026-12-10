@@ -1,0 +1,3 @@
+verifier	scheme	batch	ns per signature	signatures per second
+BCHN 29.2.0, libsecp256k1	ECDSA	one at a time	28045.0	35657
+BCHN 29.2.0, libsecp256k1	Schnorr	one at a time	25992.3	38473

@@ -1,0 +1,10 @@
+operation	where	batch	microseconds each	per second
+make a key pair	processor, one core	1	8145.562	122.766
+sign	processor, one core	1	62479.667	16.005
+make a key pair and sign	processor, every core	1	7980.503	125.305
+verify	processor, one core	1	57.651	17345.618
+verify	processor, every core	1	7.439	134430.838
+verify	graphics card, Apple M6	64	136.195	7342.431
+verify	graphics card, Apple M6	1024	8.919	112123.434
+verify	graphics card, Apple M6	16384	2.978	335740.856
+verify	graphics card, Apple M6	262144	2.708	369229.967

@@ -114,12 +114,19 @@ int main(int argc, char** argv) {
             };
             bool valid = true;
             for (auto const& s : set) valid = valid && verify(s);
-            if ( ! valid) { std::printf("evaluate: %s\t%s\trefuses a valid spend\n", name.c_str(), target.c_str()); continue; }
+            if ( ! valid) { std::printf("evaluate: %s\t%s\tdoes not accept the spend\n", name.c_str(), target.c_str()); continue; }
+            // A bit of the signature flipped: byte 60 is inside the first push
+            // of the unlocking script of a P2PKH spend. It has to be refused.
+            if (name.starts_with("verify P2PKH spend")) {
+                auto damaged = set.front();
+                damaged.encoded[60] ^= 0x01;
+                if (verify(damaged)) { std::fprintf(stderr, "%s: accepted a damaged signature\n", name.c_str()); return 1; }
+            }
             std::printf("evaluate: %s\t%s\t%.0f\n", name.c_str(), target.c_str(), time_ns(set.size(), [&] {
                 for (auto const& s : set) sink += verify(s);
             }));
 
-                        std::vector<chain::transaction> txs;
+            std::vector<chain::transaction> txs;
             std::vector<chain::script> prevouts;
             for (auto const& s : set) { txs.push_back(parse(s)); prevouts.emplace_back(s.locking, false); }
             // The whole trace in one call, as libauth's vm.debug gives it:

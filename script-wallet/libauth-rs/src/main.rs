@@ -107,8 +107,16 @@ fn main() {
                 if target == "2023" { vm2023.verify(&resolved) } else { vm2026.verify(&resolved) }
             };
             if let Some(error) = set.iter().find_map(|spend| verify(spend).err()) {
-                println!("evaluate: {name}\t{target}\trefuses a valid spend: {error}");
+                println!("evaluate: {name}\t{target}\tdoes not accept the spend: {error}");
                 continue;
+            }
+            // A bit of the signature flipped: byte 60 is inside the first push
+            // of the unlocking script of a P2PKH spend. It has to be refused.
+            if name.starts_with("verify P2PKH spend") {
+                let mut encoded = set[0].encoded.clone();
+                encoded[60] ^= 0x01;
+                let damaged = Spend { encoded, locking: set[0].locking.clone(), satoshis: set[0].satoshis };
+                assert!(verify(&damaged).is_err(), "{name}: accepted a damaged signature");
             }
             let ns = time(set.len(), || {
                 for spend in set {

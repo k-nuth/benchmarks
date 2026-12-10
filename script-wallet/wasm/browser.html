@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2016-present Knuth Project developers.
+  Distributed under the MIT software license, see the accompanying
+  file COPYING or http://www.opensource.org/licenses/mit-license.php.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knuth JS-WASM against Libauth, in the browser</title>
+<script type="importmap">
+{
+    "imports": {
+        "@bitauth/libauth": "./node_modules/@bitauth/libauth/build/index.js",
+        "libauth-next": "./node_modules/libauth-next/build/index.js"
+    }
+}
+</script>
+<script>
+    // Constants webpack defines for a build of the sources; the shipped bundle
+    // reads them as globals when it is loaded outside that build.
+    globalThis.SENSITIVE_LOGS_ENABLED = false;
+    globalThis.LOCAL_ELECTRUM_ENABLED = false;
+</script>
+<script src="node_modules/@knuth/js-wasm/src/kth.js"></script>
+</head>
+<body>
+<pre id="log">loading</pre>
+<script type="module" src="run-browser.mjs"></script>
+</body>
+</html>
