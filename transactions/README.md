@@ -10,10 +10,11 @@ Knuth has two more interfaces that BCHN does not, gRPC and Cap'n Proto. The same
 
 | Run | Machine |
 |---|---|
+| [2026-12-20-ryzen-9-9950x3d-1.12.0-pre](results/2026-12-20-ryzen-9-9950x3d-1.12.0-pre) | AMD Ryzen 9 9950X3D: Knuth 1.12 pre against BCHN 29.2.0, JSON-RPC, 1 and 32 connections |
 | [2026-12-09-ryzen-9-9950x3d](results/2026-12-09-ryzen-9-9950x3d) | AMD Ryzen 9 9950X3D: Knuth 1.10.0 against BCHN 29.2.0, JSON-RPC |
 | [2026-12-09-ryzen-9-9950x3d-develop](results/2026-12-09-ryzen-9-9950x3d-develop) | AMD Ryzen 9 9950X3D: Knuth `develop`, JSON-RPC, gRPC and Cap'n Proto |
 
-Over one connection, a call after the answer to the one before, Knuth takes 2.2 times the transactions BCHN takes.
+Knuth 1.12 pre takes 2.6 times the transactions BCHN takes over one connection, a call after the answer to the one before, and 7.9 times over 32. Knuth 1.10.0 takes 2.2 times over one.
 
 Among Knuth's interfaces, Cap'n Proto and JSON-RPC take about 15,000 transactions a second each and gRPC 9,300: what takes the time is validating the transaction, not carrying it.
 
@@ -21,7 +22,7 @@ Among Knuth's interfaces, Cap'n Proto and JSON-RPC take about 15,000 transaction
 
 Every transaction goes in its own `sendrawtransaction` call. The node answers a call once the transaction is in its mempool, so the rate is that of transactions decoded, validated against the chain, their signatures verified, and admitted.
 
-The client keeps one connection open and sends a call after the answer to the one before. The time is from the first byte sent to the last answer read, with each answer told apart as accepted or refused inside its call, in the three clients alike. The requests are built and the connection is open before the clock starts. A run in which a transaction is refused is not a result.
+The client keeps each connection open and sends a call on it after the answer to the one before. The time is from the first byte sent to the last answer read, with each answer told apart as accepted or refused inside its call, in the three clients alike. The requests are built and the connection is open before the clock starts. A run in which a transaction is refused is not a result.
 
 ## The programs
 
@@ -70,6 +71,8 @@ It needs a build of Knuth, the BCHN release, Python 3 and curl.
      ./run.sh knuth /path/to/kth      knuth-seed work/250k.txt 1 knuth-$run.json
    done
    ```
+
+   The argument after the file of transactions is the number of connections: 1 here, 32 in the second set of the 1.12 pre run. BCHN runs with `-checkmempool=0`, its default on mainnet; on regtest it is on. The runs of 2026-12-09 were made with it on.
 
 5. **The tables.** Put the files in a directory under `results` with a `machine.md` and run `python3 results/summarize.py <directory>`.
 
