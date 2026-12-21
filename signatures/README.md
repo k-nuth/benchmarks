@@ -5,7 +5,7 @@ How many ECDSA and Schnorr signatures per second each node's verifier checks, on
 - **BCHN** verifies with its copy of libsecp256k1, one signature at a time. That library has assembly for x86-64 and no vector or graphics card path.
 - **Knuth** has its own verifier, `secp256k1_turbo`, which takes a batch of signatures and checks them several at a time in one vector register of the processor (AVX-512), or on a graphics card (CUDA, Metal). The vector path needs AVX-512 IFMA: there is none for AVX2, SSE or ARM. On a processor without AVX-512 IFMA, as without the verifier, Knuth uses its copy of libsecp256k1, one signature at a time.
 
-Every row of the processor is of one thread. In the rows of a graphics card the processor prepares each batch before the card takes it, as the verifier ships: on one thread for each 1,024 signatures of the batch, up to half the hardware threads of the machine and no more than 8.
+Every row of the processor is of one thread, except in the run of BCHN's verifier on several threads. In the rows of a graphics card the processor prepares each batch before the card takes it, as the verifier ships: on one thread for each 1,024 signatures of the batch, up to half the hardware threads of the machine and no more than 8.
 
 ## Programs
 
@@ -24,9 +24,10 @@ BCHN's libsecp256k1 builds on its own from a checkout of BCHN, once it finds the
 cp -r cmake src/secp256k1/cmake
 cmake -S src/secp256k1 -B secp-build -DCMAKE_BUILD_TYPE=Release -DSECP256K1_BUILD_TEST=OFF
 cmake --build secp-build
-cc -O2 -I src/secp256k1/include libsecp256k1.c secp-build/libsecp256k1.a -o bchn
+cc -O2 -pthread -I src/secp256k1/include libsecp256k1.c secp-build/libsecp256k1.a -o bchn
 ./bchn make 16384 > signatures.tsv
 ./bchn verify signatures.tsv "BCHN 29.2.0, libsecp256k1"
+./bchn verify signatures.tsv "BCHN 29.2.0, libsecp256k1" 32   # on 32 threads at once
 ```
 
 Knuth's verifier is built from a checkout of the Knuth release, with a C++23 compiler, Conan 2 with Knuth's build helper and configuration, and, for a graphics card, the CUDA toolkit (`secp256k1_gpu=cuda`) or Xcode (`secp256k1_gpu=metal`):
@@ -58,5 +59,6 @@ Knuth 1.10.0 verifies a batch on the processor when the graphics card fails it, 
 
 | Run | Machine |
 |---|---|
+| [2026-12-21-ryzen-9-9950x3d-bchn-threads](results/2026-12-21-ryzen-9-9950x3d-bchn-threads) | AMD Ryzen 9 9950X3D: BCHN's verifier on 1, 8, 16 and 32 threads |
 | [2026-12-09-ryzen-9-9950x3d](results/2026-12-09-ryzen-9-9950x3d) | AMD Ryzen 9 9950X3D, NVIDIA GeForce RTX 5070 Ti |
 | [2026-12-09-apple-m6](results/2026-12-09-apple-m6) | Apple M6, its own graphics through Metal |

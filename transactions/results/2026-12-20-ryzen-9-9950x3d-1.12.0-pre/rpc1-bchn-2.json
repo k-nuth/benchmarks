@@ -1,0 +1,12 @@
+{
+ "connections": 1,
+ "transactions": 250000,
+ "bytes": 56373758,
+ "accepted": 250000,
+ "refused": 0,
+ "seconds": 36.43214381800499,
+ "accepted per second": 6862.0721648680055,
+ "slowest call, ms": 47.594574993127026,
+ "largest share": 250000,
+ "first refusals": []
+}

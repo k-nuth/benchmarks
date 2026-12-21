@@ -17,9 +17,12 @@ Reproducible measurements of [Knuth](https://github.com/k-nuth/kth), a Bitcoin C
 | Signature verification on a graphics card, batches of 2048 | | AMD Ryzen 9 9950X3D, NVIDIA GeForce RTX 5070 Ti | 77× for ECDSA, 68× for Schnorr | [run](signatures/results/2026-12-09-ryzen-9-9950x3d) |
 | Signature verification on a graphics card, batches of 16,384 | | AMD Ryzen 9 9950X3D, NVIDIA GeForce RTX 5070 Ti | 387× for ECDSA, 347× for Schnorr | [run](signatures/results/2026-12-09-ryzen-9-9950x3d) |
 | | | Apple M6, through Metal | 19.5× for ECDSA, 15.1× for Schnorr | [run](signatures/results/2026-12-09-apple-m6) |
-| Transactions taken into the mempool through JSON-RPC | [BCHN](https://bitcoincashnode.org) 29.2.0 | AMD Ryzen 9 9950X3D | 2.2×: 14,314 a second against 6,613 | [run](transactions/results/2026-12-09-ryzen-9-9950x3d) |
+| Signature verification, Knuth on a graphics card in batches of 16,384, BCHN on every thread | [BCHN](https://bitcoincashnode.org) 29.2.0 (libsecp256k1, one signature at a time on each of 32 threads) | AMD Ryzen 9 9950X3D, NVIDIA GeForce RTX 5070 Ti | 21× for ECDSA, 19× for Schnorr | [run](signatures/results/2026-12-21-ryzen-9-9950x3d-bchn-threads) |
+| Transactions taken into the mempool through JSON-RPC, Knuth 1.12 pre, 32 connections | [BCHN](https://bitcoincashnode.org) 29.2.0 | AMD Ryzen 9 9950X3D | 7.9×: 129,425 a second against 16,444 | [run](transactions/results/2026-12-20-ryzen-9-9950x3d-1.12.0-pre) |
+| The same, one connection | [BCHN](https://bitcoincashnode.org) 29.2.0 | AMD Ryzen 9 9950X3D | 2.6×: 17,668 a second against 6,862 | [run](transactions/results/2026-12-20-ryzen-9-9950x3d-1.12.0-pre) |
+| Transactions taken into the mempool through JSON-RPC, Knuth 1.10.0, one connection | [BCHN](https://bitcoincashnode.org) 29.2.0 | AMD Ryzen 9 9950X3D | 2.2×: 14,314 a second against 6,613 | [run](transactions/results/2026-12-09-ryzen-9-9950x3d) |
 
-Knuth 1.10.0 and Knuth JS-WASM 4.4.1, runs of 2026-12-09. Knuth is the faster side in every operation of every script and wallet comparison, on both machines.
+Knuth 1.10.0 and Knuth JS-WASM 4.4.1, runs of 2026-12-09, except where a row says 1.12 pre: the development version after 1.11.0, run of 2026-12-20. BCHN on every thread was run on 2026-12-21. Knuth is the faster side in every operation of every script and wallet comparison, on both machines.
 
 The chart has the 27 native operations that verify or evaluate, on the Ryzen. The other 26, debugging, are in the tables of the run.
 

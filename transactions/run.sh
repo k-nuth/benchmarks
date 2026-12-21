@@ -37,7 +37,7 @@ if [ "$node" = bchn ]; then
   rm -f "$work/regtest/mempool.dat"
   # No peers and no listening. The mempool limit is raised, as in Knuth below,
   # so that no transaction is evicted, and one thread serves each connection.
-  "$binary" -regtest -datadir="$work" -disablewallet -server -listen=0 -connect=0 -persistmempool=0 \
+  "$binary" -regtest -datadir="$work" -disablewallet -server -listen=0 -connect=0 -persistmempool=0 -checkmempool=0 \
     -maxmempool=4000 -rpcthreads=64 -rpcworkqueue=256 -rpcport=$port > "$work/node.log" 2>&1 &
   pid=$!
   cookie=$work/regtest/.cookie

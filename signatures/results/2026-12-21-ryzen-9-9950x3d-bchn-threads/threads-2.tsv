@@ -1,0 +1,8 @@
+BCHN 29.2.0, libsecp256k1	ECDSA	one at a time, 1 threads	27990.4	35727
+BCHN 29.2.0, libsecp256k1	Schnorr	one at a time, 1 threads	26020.0	38432
+BCHN 29.2.0, libsecp256k1	ECDSA	one at a time, 8 threads	29237.0	273626
+BCHN 29.2.0, libsecp256k1	Schnorr	one at a time, 8 threads	27212.3	293985
+BCHN 29.2.0, libsecp256k1	ECDSA	one at a time, 16 threads	31403.6	509495
+BCHN 29.2.0, libsecp256k1	Schnorr	one at a time, 16 threads	29681.6	539054
+BCHN 29.2.0, libsecp256k1	ECDSA	one at a time, 32 threads	49370.7	648158
+BCHN 29.2.0, libsecp256k1	Schnorr	one at a time, 32 threads	46069.9	694596
